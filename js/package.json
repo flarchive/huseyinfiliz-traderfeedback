@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "name": "@huseyinfiliz/traderfeedback",
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": ">=22.12.0",
+    "yarn": "^1.22.22"
+  },
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode production",
+    "clean": "rm -rf js/dist",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "typecheck": "tsc --noEmit",
+    "clean-typings": "yarn node -e \"const fs = require('node:fs'); fs.rmSync('dist-typings', { recursive: true, force: true }); fs.mkdirSync('dist-typings');\"",
+    "build-typings": "yarn run clean-typings && ([ -e src/@types ] && cp -r src/@types dist-typings/@types || true) && tsc && yarn run post-build-typings",
+    "post-build-typings": "find dist-typings -type f -name '*.d.ts' -print0 | xargs -0 sed -i.bak 's,../src/@types,@types,g' && find dist-typings -type f -name '*.d.ts.bak' -delete",
+    "check-typings": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "devDependencies": {
+    "flarum-tsconfig": "^2.0.0",
+    "flarum-webpack-config": "^3.1.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^7.2.3"
+  }
+}
